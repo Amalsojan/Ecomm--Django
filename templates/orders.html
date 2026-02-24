@@ -1,0 +1,14 @@
+{% extends 'blank_layout.html' %}
+
+{% block content %}
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+
+    {% else %}
+        {% include 'orders_content.html' %}
+    {% endif %}
+
+{% endblock content %}

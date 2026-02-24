@@ -1,0 +1,69 @@
+    {%load static %}
+    <!-- Account Page -->
+    <div class="account-page" data-show-register="{{ show_register|yesno:'true,false' }}">
+        <div class="container">
+            <div class="row">
+                <div class="col-2">
+                    <img src="{% static 'images/image1.png' %}" width="100%">
+                </div>
+                <div class="col-2">
+                    <div class="form-container">
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="form-message {{ message.tags }}">{{ message }}</div>
+                            {% endfor %}
+                        {% endif %}
+                        <div class="form-btn">
+                            <span onclick="login()">Login</span>
+                            <span onclick="register()">Register</span>
+                            <hr id="Indicator">
+                        </div>
+                        <form id="LoginForm" method="post" action="{% url 'login' %}">
+                            {% csrf_token %}
+                            <input type="text" name="username" required placeholder="Username">
+                            <input type="password" name="password" required placeholder="Password">
+                            <button type="submit" name="login" class="btn">Login</button>
+                            <a href="">Forget Password</a>
+                        </form>
+
+                        <form id="RegForm" method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <input type="text" name="username" minlength="3" required placeholder="Username">
+                            <input type="email" name="email" required placeholder="Email">
+                            <input type="password" name="password" required minlength="6" placeholder="Password">
+                            <input type="text" name = 'address'  placeholder="Address">
+                            <input type="text" name = 'phone' minlength="10"  placeholder="Phone">
+                            <button type="submit" name="register" class="btn">Register</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Toggle Form -->
+<script>
+    var LoginForm = document.getElementById("LoginForm");
+    var RegForm = document.getElementById("RegForm");
+    var Indicator = document.getElementById("Indicator");
+    var AccountPage = document.querySelector(".account-page");
+
+    function register() {
+        RegForm.style.transform = "translateX(0px)";
+        LoginForm.style.transform = "translateX(0px)";
+        Indicator.style.transform = "translateX(100px)";
+
+    }
+    function login() {
+        RegForm.style.transform = "translateX(300px)";
+        LoginForm.style.transform = "translateX(300px)";
+        Indicator.style.transform = "translateX(0px)";
+    }
+
+    if (AccountPage.dataset.showRegister === "true") {
+        register();
+    }
+    else {
+        login();
+    }
+</script>
